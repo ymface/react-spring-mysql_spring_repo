@@ -1,5 +1,5 @@
 package com.study.store;
 
 public interface PaymentService {
-    public void placeOrder(double amount);
+    public void processPayment(double amount);
 }
