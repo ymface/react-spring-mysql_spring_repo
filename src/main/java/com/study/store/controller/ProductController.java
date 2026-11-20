@@ -12,7 +12,7 @@ import com.study.store.Product;
 
 @RestController
 @RequestMapping("/api/products")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ProductController {
 	
 	private final List<Product> products = List.of(
