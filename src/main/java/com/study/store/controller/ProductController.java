@@ -8,29 +8,28 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.study.store.Product;
+import com.study.store.entity.Product;
+import com.study.store.repository.ProductRepository;
 
 @RestController
 @RequestMapping("/api/products")
 @CrossOrigin(origins = "http://localhost:5173")
 public class ProductController {
 	
-	private final List<Product> products = List.of(
-		new Product(1L, "Mechanical Keyboard", 120000),
-		new Product(2L, "Wireless Mouse", 65000),
-		new Product(3L, "USB-C Hub", 45000)
-	);
+	private final ProductRepository productRepository;
+	
+	public ProductController(ProductRepository productRepository) {
+		this.productRepository = productRepository;
+	}
 	
 	@GetMapping
 	public List<Product> getAllProducts() {
-		return products;
+		return productRepository.findAll();
 	}
 	
 	@GetMapping("/{id}")
 	public Product getProductById(@PathVariable Long id) {
-		return products.stream()
-				.filter(p -> p.id.equals(id))
-				.findFirst()
+		return productRepository.findById(id)
 				.orElseThrow(() -> new RuntimeException("Product not found: " + id));
 	}
 }
