@@ -4,9 +4,11 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.study.store.entity.Product;
 import com.study.store.repository.ProductRepository;
@@ -31,5 +33,14 @@ public class ProductController {
 	public Product getProductById(@PathVariable Long id) {
 		return productRepository.findById(id)
 				.orElseThrow(() -> new RuntimeException("Product not found: " + id));
+	}
+	
+	@PostMapping("/upload")
+	public void addProduct(
+		@RequestParam() String name,
+		@RequestParam() int price
+	) {
+		// not implemented
+		
 	}
 }
