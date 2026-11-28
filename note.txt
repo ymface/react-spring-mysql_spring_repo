@@ -1,0 +1,17 @@
+remote deploy succeeded with tool "scp"
+what is scp?
+	scp is tool that file transfer tool using ssh protocol.
+	syntax: scp [options] [source_path] [destination_user@destination_ip] [destination_path]
+		ex) assuming i'm in spring project path,
+			$ scp target/myapp-0.0.1-SNAPSHOT.jar someuser@192.168.100.100 /opt/apps/spring-app.jar
+		
+in server side, type this.
+java -jar /opt/apps/spring-app.jar
+
+if these conditions are fine:
+	java install with right version,
+	scp file transfer to right destination,
+	other backend server's activated well,
+above command should work.
+
+current goal achived: simple remote deploy to my linux laptop across LAN succeeded and works well
